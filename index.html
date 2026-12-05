@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#100d17">
+  <meta name="description" content="Wiki DragonWorld. Tìm công thức, khám phá sáu quần xã, đối đầu Long Vương và nuôi rồng đồng hành.">
+  <title>DragonWorld Wiki • Cẩm nang Vương quốc Rồng</title>
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#trang-chu" aria-label="DragonWorld Wiki, trang chủ">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>DragonWorld <small>WIKI</small></span>
+      </a>
+      <nav class="nav" id="navigation" aria-label="Điều hướng chính">
+        <a href="#bat-dau">Bắt đầu</a><a href="#quan-xa">Quần xã</a><a href="#rong">Rồng &amp; Boss</a><a href="#lo-ren">Lò Rèn</a><a href="#ap-trung">Thú cưỡi</a>
+      </nav>
+      <div class="header-tools">
+        <button class="search-trigger" type="button" id="open-search"><span class="search-icon" aria-hidden="true"></span><span>Tìm kiếm</span><kbd>/</kbd></button>
+        <button class="menu-trigger" type="button" id="menu-trigger" aria-controls="navigation" aria-expanded="false" aria-label="Mở điều hướng">☰</button>
+      </div>
+    </div>
+  </header>
+  <main class="container" id="main">
+    <section class="hero" id="trang-chu" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true">✧</span> CẨM NANG DRAGONWORLD</p>
+        <h1 id="main-title">Vương Quốc<br><em>Rồng Cổ Đại</em></h1>
+        <p>Bước qua cánh cổng hắc diện thạch, khám phá sáu quần xã và lần theo dấu vết của Long Vương.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#bat-dau"><span aria-hidden="true">◇</span> Hướng dẫn mở cổng</a>
+          <a class="button button-secondary" href="#cau-chuyen">Đọc câu chuyện</a>
+        </div>
+      </div>
+      <div class="hero-platforms"><span>Paper 26.3</span><span>Java &amp; Bedrock</span><span>Geyser · ViaVersion</span></div>
+    </section>
+
+    <div class="quick-links" aria-label="Tra cứu nhanh">
+      <a href="#rong"><span class="tile-symbol" aria-hidden="true">♜</span><span><strong>Rồng &amp; Boss</strong><small>Máu, kỹ năng và cách triệu hồi</small></span><span class="tile-end" aria-hidden="true">✧</span></a>
+      <a href="#lo-ren"><span class="tile-symbol" aria-hidden="true">⚒</span><span><strong>Lò Rèn Cổ Đại</strong><small>Công thức và nguyên liệu</small></span><span class="tile-end" aria-hidden="true">✧</span></a>
+      <a href="#ap-trung"><span class="tile-symbol" aria-hidden="true">♢</span><span><strong>Rồng đồng hành</strong><small>Ấp trứng, triệu hồi và cưỡi rồng</small></span><span class="tile-end" aria-hidden="true">✧</span></a>
+    </div>
+
+    <section class="chapter" id="quan-xa" aria-labelledby="biome-title">
+      <div class="section-heading"><div><p class="eyebrow"><span aria-hidden="true">✦</span> BẢN ĐỒ THẾ GIỚI RỒNG</p><h2 id="biome-title">Sáu quần xã</h2></div>
+      <p>Tìm địa hình, công trình và rồng cai quản từng vùng.</p></div>
+      <div class="filter-bar">
+        <div class="filters" id="filters" role="group" aria-label="Lọc theo hệ"></div>
+        <label class="biome-select"><span>Quần xã</span><select id="biome-filter"><option value="all">Tất cả quần xã</option></select></label>
+      </div>
+      <p id="filter-status" class="sr-only" aria-live="polite"></p>
+      <div class="biome-grid" id="biome-grid"></div>
+      <div class="notice" id="diem-sinh">
+        <span class="notice-icon" aria-hidden="true">⌖</span>
+        <div><h3>Công trình gần điểm xuất hiện</h3>
+          <p>Lò Rèn Cổ Đại ở chunk <code>(2, 0)</code>, Đền Thờ Băng Giá ở chunk <code>(−2, 0)</code>. Rương tổ rồng tiếp tế sau <strong>3.600 giây</strong>, rương đền thờ sau <strong>7.200 giây</strong> theo cấu hình mặc định.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="bat-dau" aria-labelledby="start-title">
+      <div class="section-heading"><div><p class="eyebrow"><span aria-hidden="true">◇</span> HƯỚNG DẪN</p><h2 id="start-title">Mở cổng dịch chuyển</h2></div>
+      <p>Vào <code>world_dragon</code> bằng cổng tự xây hoặc lệnh <code>/dw tp</code>.</p></div>
+      <div class="guide-grid">
+        <article class="panel guide-panel" id="moi-lua">
+          <h3>Mồi Lửa Tim Rồng</h3><code class="key">dragon_heart_igniter</code>
+          <div class="craft-grid" role="img" aria-label="Bàn chế tạo ba hàng. Bột Quỷ Lửa ở ô giữa hàng trên. Mắt Ender ở hai bên Bật Lửa ở hàng giữa. Hắc Diện Thạch Khóc ở ô giữa hàng dưới.">
+            <span></span><span class="craft-fire" aria-hidden="true">✷</span><span></span>
+            <span class="craft-ender" aria-hidden="true">◉</span><span class="craft-tool" aria-hidden="true">⟑</span><span class="craft-ender" aria-hidden="true">◉</span>
+            <span></span><span class="craft-obsidian" aria-hidden="true">◆</span><span></span>
+          </div>
+          <ul class="legend"><li><b class="craft-fire">✷</b> 1 Bột Quỷ Lửa</li><li><b class="craft-ender">◉</b> 2 Mắt Ender</li><li><b class="craft-tool">⟑</b> 1 Bật Lửa</li><li><b class="craft-obsidian">◆</b> 1 Hắc Diện Thạch Khóc</li></ul>
+          <p>Bạn cũng có thể kích hoạt cổng bằng <strong>Tim Rồng</strong> <code>dragon_heart</code>.</p>
+        </article>
+        <article class="panel guide-panel" id="khung-cong">
+          <h3>Khung Hắc Diện Thạch Khóc</h3><code class="key">CRYING_OBSIDIAN</code>
+          <div class="portal-diagram" role="img" aria-label="Khung cổng gồm 4 cột và 5 hàng, chừa lòng cổng 2 khối ngang và 3 khối cao.">
+            <div class="portal-opening"><span>2 × 3</span></div>
+          </div>
+          <ol class="guide-steps"><li>Dựng khung đứng, chừa lối trống rộng <strong>2 khối</strong> và cao <strong>3 khối</strong>.</li><li>Dùng Mồi Lửa Tim Rồng hoặc Tim Rồng lên khung, rồi bước qua.</li><li>Dựng và kích hoạt cổng tương tự trong <code>world_dragon</code> để quay về, hoặc dùng <code>/dw tp</code>.</li></ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter" id="rong" aria-labelledby="dragon-title">
+      <div class="section-heading"><div><p class="eyebrow"><span aria-hidden="true">♜</span> SINH VẬT &amp; BOSS</p><h2 id="dragon-title">Rồng nguyên tố</h2></div><p>Máu và thời gian hồi sinh theo cấu hình mặc định. Boss hồi sinh sau <strong>7.200 giây</strong>.</p></div>
+      <div class="king panel" id="dragon_king">
+        <div class="king-copy"><p class="eyebrow"><span aria-hidden="true">♜</span> BOSS ĐỀN THỜ</p><h3>Long Vương</h3><p><code>DRAGON_KING</code> <strong class="hp">540 HP</strong></p>
+          <p>Dùng <a href="#dragon_king_key">Chìa Khóa Long Vương</a> lên một khối trong Đền Thờ để thức tỉnh boss. Theo dõi thanh máu để nhận biết khi Long Vương đổi bộ kỹ năng.</p></div>
+        <ol class="phases" aria-label="Ba giai đoạn của Long Vương">
+          <li><strong>100%</strong><span>Mây độc, tia băng, lao gió</span></li>
+          <li><strong>60%</strong><span>Cầu lửa, Wither, sét chuỗi, quật đuôi</span></li>
+          <li><strong>30%</strong><span>Trọng lực, lốc xoáy, dịch chuyển, gọi xác sống, sét và lửa</span></li>
+        </ol>
+      </div>
+      <div class="dragon-grid" id="dragon-grid"></div>
+      <div class="subheading" id="sinh-vat"><h3>Sinh vật bản địa</h3><p>Quái xuất hiện theo quần xã quanh người chơi.</p></div>
+      <div class="panel table-frame"><table id="mob-table"><caption class="sr-only">Sinh vật bản địa theo quần xã</caption><thead><tr><th scope="col">Sinh vật</th><th scope="col">Quần xã</th><th scope="col">Máu</th><th scope="col">Đặc điểm</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="chapter" id="lo-ren" aria-labelledby="forge-title">
+      <div class="section-heading"><div><p class="eyebrow"><span aria-hidden="true">⚒</span> CHẾ TẠO &amp; CHIẾN LỢI PHẨM</p><h2 id="forge-title">Lò Rèn Cổ Đại</h2></div><p>Chuột phải vào bàn rèn để mở giao diện <strong>27 ô</strong>. Mang đúng vật phẩm DragonWorld ghi trong công thức và chọn món muốn chế tạo.</p></div>
+      <article class="panel armor" id="giap-nguyen-to"><div><h3>Giáp Vảy Rồng</h3><p>Sáu hệ Độc, Băng, Lửa, Xương, Gió và Hư Không. Mỗi món cần <strong>1 Xương Rồng Cổ</strong> và số vảy cùng hệ bên cạnh. Mỗi mảnh giảm 10% sát thương từ rồng.</p><p>Từ 2 mảnh phù hợp, các bộ giáp kháng hiệu ứng hoặc sát thương hệ tương ứng. Giáp Gió giảm sát thương rơi 20% mỗi mảnh.</p></div>
+      <dl class="armor-cost"><div><dt>Mũ</dt><dd>5 vảy</dd></div><div><dt>Áo</dt><dd>8 vảy</dd></div><div><dt>Quần</dt><dd>7 vảy</dd></div><div><dt>Giày</dt><dd>4 vảy</dd></div></dl></article>
+      <div class="recipe-grid" id="recipe-grid"></div>
+      <div class="subheading" id="ti-le-roi"><h3>Tỉ lệ rơi mặc định</h3><p>Mỗi xác suất được tính riêng. Chủ máy chủ có thể chỉnh trong <code>config.yml</code>.</p></div>
+      <div class="panel table-frame"><table id="loot-table"><caption class="sr-only">Tỉ lệ rơi theo nguồn</caption><thead><tr><th scope="col">Chiến lợi phẩm</th><th scope="col">Rồng nguyên tố</th><th scope="col">Long Vương</th><th scope="col">Quái bản địa</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="chapter" id="ap-trung" aria-labelledby="hatch-title">
+      <div class="section-heading"><div><p class="eyebrow"><span aria-hidden="true">♢</span> ẤP TRỨNG &amp; THÚ CƯỠI</p><h2 id="hatch-title">Rồng đồng hành</h2></div><p>Trứng ấp trong <strong>300 giây</strong> mặc định khi đủ điều kiện và chunk đang tải. Chạm hoặc chuột phải vào trứng để xem tiến độ.</p></div>
+      <div class="mount-grid">
+        <div class="panel table-frame"><table id="hatch-table"><caption class="sr-only">Môi trường ấp trứng trong bán kính 3 khối</caption><thead><tr><th scope="col">Trứng rồng</th><th scope="col">Điều kiện ấp trong 3 khối</th></tr></thead><tbody></tbody></table></div>
+        <article class="panel mount-guide" id="cuoi-rong"><h3>Cưỡi và điều khiển</h3><ol class="guide-steps">
+          <li>Chỉ chủ nhân có thể chạm hoặc chuột phải vào rồng đồng hành để cưỡi.</li>
+          <li>Hướng camera về phía muốn bay. Ngẩng lên để lên cao, cúi xuống để hạ độ cao.</li>
+          <li>Để trống tay chính và nhấp để phun hơi thở nguyên tố. Khi đang cưỡi, cả hai được bảo vệ khỏi sát thương rơi và ngạt trong khối.</li>
+          <li>Dùng <code>/dw pet store</code> để thu hồi hoặc <code>/dw pet summon [số]</code> để gọi lại.</li></ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter" id="lenh" aria-labelledby="command-title">
+      <div class="section-heading"><div><p class="eyebrow"><span aria-hidden="true">⌘</span> TRA CỨU</p><h2 id="command-title">Lệnh DragonWorld</h2></div><p>Dùng <code>/dragonworld</code> hoặc bí danh <code>/dw</code>.</p></div>
+      <div class="panel command-list" id="command-list"></div>
+    </section>
+
+    <section class="chapter lore panel" id="cau-chuyen" aria-labelledby="lore-title">
+      <p class="eyebrow"><span aria-hidden="true">✦</span> TRUYỀN THUYẾT</p><h2 id="lore-title">Sau lớp phong ấn</h2>
+      <p>Thuở sáu nguyên tố còn chung một bầu trời, Long Vương giữ cho Độc, Băng, Lửa, Xương, Gió và Hư Không không xâm lấn lẫn nhau. Khi mặt đất nứt vỡ, các thủ hộ rút về sáu vùng đất. Họ neo cánh cửa cuối cùng bằng Hắc Diện Thạch Khóc và giấu chiều không gian ấy sau cái tên <code>world_dragon</code>.</p>
+      <p>Ngày nay, dấu vết của họ nằm trong bộ xương vùi dưới cát linh hồn, những hòn đảo treo trên mây và lò rèn vẫn đỏ lửa giữa núi tro. Ai trở về với vảy của cả sáu dòng rồng và một trái tim có thể đúc chìa khóa cuối cùng. Chỉ khi chiếc khóa chạm vào Đền Thờ, Long Vương mới lại mở mắt.</p>
+    </section>
+    <noscript><p class="notice">Bật JavaScript để xem danh mục quần xã, công thức, bảng rơi và dùng tìm kiếm.</p></noscript>
+  </main>
+
+  <footer class="footer"><div class="container"><a class="brand" href="#trang-chu"><span class="brand-mark" aria-hidden="true">✦</span><span>DragonWorld <small>WIKI</small></span></a><p>Cẩm nang plugin Minecraft • Paper 26.3</p><a href="#lenh">Tra cứu lệnh</a></div></footer>
+
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <div class="search-heading"><h2 id="search-title">Tìm trong Wiki</h2><form method="dialog"><button class="dismiss" aria-label="Đóng tìm kiếm">×</button></form></div>
+    <label class="search-field"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">Từ khóa</span><input id="search-input" type="search" placeholder="Tên rồng, vật phẩm, lệnh…" autocomplete="off"></label>
+    <p id="search-count" aria-live="polite"></p><ul id="search-results"></ul>
+    <p class="search-help"><kbd>↑</kbd> <kbd>↓</kbd> chọn mục <kbd>Enter</kbd> mở <kbd>Esc</kbd> đóng</p>
+  </dialog>
+  <span id="copy-status" class="toast" role="status"></span>
+</body>
+</html>
