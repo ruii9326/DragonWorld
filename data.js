@@ -147,10 +147,10 @@ const wiki = {
   ],
   loot: [
     ["Vảy Rồng", "100% vảy đúng hệ", "65% cho mỗi hệ", "7% vảy đúng hệ", "scale"],
-    ["Trứng Rồng", "8% trứng đúng hệ", "12% cho mỗi hệ", "—", "egg"],
+    ["Trứng Rồng", "8% trứng đúng hệ", "12% cho mỗi hệ", "-", "egg"],
     ["Xương Rồng Cổ", "35%", "80%", "20% (quái hệ Xương)", "ancient_dragonbone"],
     ["Nanh Rồng", "55%", "90%", "12%", "dragon_fang"],
-    ["Tim Rồng", "18%", "100%", "—", "dragon_heart"],
+    ["Tim Rồng", "18%", "100%", "-", "dragon_heart"],
     ["Lông Cánh Gió", "85% (Lôi Long)", "50%", "25% (Chim Săn Mồi)", "wing_feather"],
     ["Mắt Hư Không", "75% (Ám Long)", "50%", "12% (Vệ Binh Hư Không)", "void_eye"]
   ],

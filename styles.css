@@ -51,12 +51,16 @@ kbd { color: #c3afda; border: 1px solid #493b59; border-radius: .3rem; padding: 
 
 .hero { isolation: isolate; position: relative; overflow: hidden; min-height: 442px; margin-top: 1.4rem; border: 1px solid #513c65; border-radius: 1.1rem; background: #160d24 url("assets/dragon-king.jpg") center 48% / cover no-repeat; display: flex; align-items: center; }
 .hero::before { position: absolute; content: ""; z-index: -1; inset: 0; background: linear-gradient(90deg, #110c1bf5 0%, #150e21db 24%, #160d2599 44%, transparent 72%), linear-gradient(0deg, #100b17b8, transparent 35%); }
-.hero-copy { max-width: 36rem; padding: 2.85rem 0 4.4rem 4.15rem; }
+.hero-copy { max-width: 39rem; padding: 2.55rem 1.5rem 4.4rem 4.15rem; }
+.hero-credit { display: inline-grid; gap: .24rem; padding: .58rem .9rem; border: 1px solid #7f5da8; border-radius: .6rem; background: #181026e0; box-shadow: 0 0 24px #8d58d138; backdrop-filter: blur(8px); }
+.hero-credit .eyebrow { letter-spacing: .09em; font-size: .78rem; color: #d8bcff; }
+.hero-owner { font-size: .9rem; color: #dcd0eb; }
+.hero-owner strong { color: #fff4ff; font-weight: 700; }
 .eyebrow { font: 700 .72rem/1.35 var(--body); letter-spacing: .16em; color: var(--accent); }
 .eyebrow span { margin-right: .32rem; font-size: 1.05em; }
 .hero h1 { font: 700 clamp(3.05rem, 6.05vw, 5.25rem)/1.09 var(--title); margin: 1rem 0 1.15rem; letter-spacing: -.05em; text-shadow: 0 3px 18px #090610a0; }
 .hero h1 em { color: #d9baff; font-style: normal; }
-.hero-copy > p:not(.eyebrow) { font-size: 1.06rem; color: #e3d8ed; max-width: 27rem; }
+.hero-copy > p:not(.eyebrow) { font-size: 1.06rem; color: #e3d8ed; max-width: 28rem; }
 .hero-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .65rem; }
 .button { align-items: center; display: inline-flex; gap: .5rem; min-height: 2.85rem; padding: .57rem .95rem; border-radius: .44rem; font-size: .93rem; font-weight: 700; transition: background .18s, border-color .18s, transform .18s; }
 .button:hover { transform: translateY(-2px); }
@@ -239,6 +243,9 @@ dialog::backdrop { background: #08050dcc; backdrop-filter: blur(4px); }
   .hero { min-height: 440px; align-items: end; margin-top: .78rem; background-position: 62% top; }
   .hero::before { background: linear-gradient(0deg,#140c21 5%,#130c1ced 31%,#150c24b8 54%,transparent 80%),linear-gradient(90deg,#180f288f,transparent 80%); }
   .hero-copy { padding: 6.8rem 1rem 3.5rem; }
+  .hero-credit { padding: .46rem .7rem; }
+  .hero-credit .eyebrow { font-size: .7rem; }
+  .hero-owner { font-size: .82rem; }
   .hero h1 { font-size: clamp(2.85rem,10vw,4rem); }
   .hero-copy > p:not(.eyebrow) { font-size: .96rem; }
   .hero-platforms { bottom: .7rem; left: 1rem; right: .5rem; }
