@@ -14,18 +14,20 @@
 
   for (const [id, title, category, detail] of [
     ["trang-chu", "Vương Quốc Rồng Cổ Đại", "Trang chủ", "DragonWorld Paper Minecraft Geyser Bedrock ViaVersion Java"],
-    ["cau-chuyen", "Sau lớp phong ấn", "Truyền thuyết", "Lore thế giới world_dragon Long Vương sáu nguyên tố"],
-    ["bat-dau", "Mở cổng dịch chuyển", "Bắt đầu", "Overworld cổng quay về đi lại world_dragon"],
+    ["cau-chuyen", "Sau lớp phong ấn Hắc Diện Thạch", "Chương I · Truyền thuyết", "Lore thế giới world_dragon Long Vương sáu nguyên tố"],
+    ["bat-dau", "Mở cổng vào thế giới rồng", "Chương II · Khởi hành", "Overworld cổng quay về đi lại world_dragon"],
     ["moi-lua", "Mồi Lửa Tim Rồng", "Công thức bàn chế tạo", "dragon_heart_igniter blaze powder bột quỷ lửa mắt ender bật lửa"],
-    ["khung-cong", "Khung Hắc Diện Thạch Khóc", "Bắt đầu", "Crying Obsidian portal cấu trúc 2 x 3"],
-    ["diem-sinh", "Công trình gần điểm xuất hiện", "Quần xã", "spawn chunk 2 0 -2 0 shrine lò rèn chests làm mới 3600 7200"],
+    ["khung-cong", "Khung Hắc Diện Thạch Khóc", "Chương II · Khởi hành", "Crying Obsidian portal cấu trúc 2 x 3"],
+    ["diem-sinh", "Dấu mốc quanh điểm đáp ban đầu", "Chương III · Quần xã", "spawn chunk 2 0 -2 0 shrine lò rèn chests làm mới 3600 7200"],
     ["dragon_king", "Long Vương", "Boss Đền Thờ", "DRAGON_KING 540 HP 60 30 phase máu triệu hồi boss hồi sinh 7200"],
-    ["lo-ren", "Lò Rèn Cổ Đại", "Chế tạo", "ancient_forge giao diện 27 slot"],
-    ["giap-nguyen-to", "Giáp Vảy Rồng", "Trang bị", "Kháng sát thương 10 phần trăm mỗi mảnh mũ áo quần giày"],
-    ["ti-le-roi", "Tỉ lệ rơi mặc định", "Chiến lợi phẩm", "loot rates config boss quái"],
-    ["ap-trung", "Ấp trứng rồng", "Rồng đồng hành", "hatching 300 giây 3 khối"],
-    ["cuoi-rong", "Cưỡi và điều khiển rồng", "Rồng đồng hành", "mount camera bay ngạt ngã rơi phun nguyên tố geyser bedrock"],
-    ["lenh", "Lệnh DragonWorld", "Tra cứu", "/dragonworld /dw quản trị quyền permissions"]
+    ["lo-ren", "Lò Rèn Cổ Đại", "Chương V · Chế tạo", "ancient_forge giao diện 27 slot 34 công thức"],
+    ["giap-nguyen-to", "Giáp Vảy Rồng (6 hệ · 24 món)", "Trang bị", "Kháng sát thương 10 phần trăm mỗi mảnh mũ áo quần giày 24 món"],
+    ["vu-khi-cong-cu", "Vũ khí, Pháp khí & Chìa khóa", "Chế tạo", "Cung đại kiếm giày lướt gió kiếm dịch chuyển đá hồi thành chìa khóa"],
+    ["giap-long-than", "Bộ Giáp Long Thần (Endgame)", "Trang bị", "dragon_god_helmet dragon_god_chestplate dragon_god_leggings dragon_god_boots"],
+    ["ti-le-roi", "Bảng tỉ lệ rơi mặc định", "Chiến lợi phẩm", "loot rates config boss quái"],
+    ["ap-trung", "Ấp trứng & Cưỡi rồng bay", "Chương VI · Bạn đồng hành", "hatching 300 giây 3 khối"],
+    ["cuoi-rong", "Thuần hóa & Điều khiển trên không", "Chương VI · Bạn đồng hành", "mount camera bay ngạt ngã rơi phun nguyên tố geyser bedrock"],
+    ["lenh", "Lệnh quản lý & Di chuyển", "Phụ lục · Sổ tay lệnh", "/dragonworld /dw quản trị quyền permissions"]
   ]) entry(id, title, category, detail);
 
   $("filters").innerHTML = '<button class="filter" data-filter="all" aria-pressed="true">Tất cả</button>' +
@@ -61,11 +63,33 @@
       <td><a href="#${e.biomeId}">${e.biome}</a></td><td>${hp} HP</td><td>${detail}</td></tr>`;
   })).join("");
 
+  const elementsById = Object.fromEntries(wiki.elements.map(e => [e.id, e]));
+  $("armor-grid").innerHTML = wiki.armorSets.map(set => {
+    const element = elementsById[set.id];
+    entry("giap-" + set.id, set.label, "Giáp Vảy Rồng", set.prefix + " " + set.scaleName + " " + set.bonus, set.id);
+    const itemsHtml = set.pieces.map(([slot, title, scales]) => {
+      const itemId = set.prefix + "_" + slot;
+      entry(itemId, title, "Giáp Vảy Rồng", itemId + " " + set.label + " " + scales + " " + set.scaleName + " 1 Xương Rồng Cổ " + set.bonus, set.id);
+      return `<li id="${itemId}"><div><strong>${esc(title)}</strong><code class="key">${itemId}</code></div><span>${scales} ${esc(set.scaleName)} + 1 Xương Rồng Cổ</span></li>`;
+    }).join("");
+    return `<article id="giap-${set.id}" class="panel armor-card" data-element="${set.id}" style="--element:${element.color}">
+      <div class="armor-head"><h3>${esc(set.label)}</h3><span class="element-pill"><span aria-hidden="true">${element.mark}</span> ${esc(element.label)}</span></div>
+      <p class="armor-bonus">${esc(set.bonus)}</p>
+      <ul class="armor-pieces">${itemsHtml}</ul>
+    </article>`;
+  }).join("");
+
   $("recipe-grid").innerHTML = wiki.recipes.map(([id, title, mark, amounts, detail, label = id]) => {
-    entry(id, title, "Lò Rèn", id + " " + label + " " + amounts.join(" ") + " " + detail
-      + (id === "dragon_god_armor" ? " dragon_god_helmet dragon_god_chestplate dragon_god_leggings dragon_god_boots" : ""));
+    entry(id, title, "Lò Rèn", id + " " + label + " " + amounts.join(" ") + " " + detail);
     return `<article id="${id}" class="panel recipe-card"><span class="tile-symbol" aria-hidden="true">${mark}</span>
       <h3>${title}</h3><code class="key">${label}</code>
+      <ul class="ingredients">${amounts.map(amount => `<li>${esc(amount)}</li>`).join("")}</ul><p>${esc(detail)}</p></article>`;
+  }).join("");
+
+  $("god-armor-grid").innerHTML = wiki.dragonGodPieces.map(([id, title, mark, amounts, detail]) => {
+    entry(id, title, "Giáp Long Thần", id + " " + amounts.join(" ") + " " + detail);
+    return `<article id="${id}" class="panel recipe-card god-card"><span class="tile-symbol" aria-hidden="true">${mark}</span>
+      <h3>${esc(title)}</h3><code class="key">${id}</code>
       <ul class="ingredients">${amounts.map(amount => `<li>${esc(amount)}</li>`).join("")}</ul><p>${esc(detail)}</p></article>`;
   }).join("");
 
