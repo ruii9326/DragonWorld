@@ -133,24 +133,24 @@
         <div class="king-copy">
           <p class="eyebrow"><span aria-hidden="true">♜</span> BOSS TỐI THƯỢNG ĐỀN THỜ</p>
           <h3>Long Vương</h3>
-          <p><code>DRAGON_KING</code> <strong class="hp">1350 HP</strong></p>
-          <p>Dùng <a href="#dragon_king_key">Chìa Khóa Long Vương</a> lên Đền Thờ Băng Giá hoặc Đền Thờ Gió để phá giải phong ấn. Khi sinh lực giảm xuống từng ngưỡng, Long Vương sẽ chuyển đổi hoàn toàn nhịp tấn công.</p>
+          <p class="king-stats"><code>DRAGON_KING</code> <strong class="hp">1350 HP</strong> <strong class="dmg">12 DMG cận chiến</strong> <strong class="cd">Chu kỳ chiêu: 4s → 3s → 2s</strong></p>
+          <p>Dùng <a href="#dragon_king_key">Chìa Khóa Long Vương</a> lên Đền Thờ Băng Giá hoặc Đền Thờ Gió để phá giải phong ấn. Khi sinh lực giảm xuống từng ngưỡng, Long Vương rút ngắn hồi chiêu (luôn cảnh báo trước 1 giây) và mở khóa loạt kỹ năng mới.</p>
         </div>
         <ol class="phases" aria-label="Ba giai đoạn chiến đấu của Long Vương">
-          <li><strong>100% – 60%</strong><span>Thử thách mở màn: phun mây độc bào giáp, quét tia băng làm chậm và lao kích tốc độ cao.</span></li>
-          <li><strong>60% – 30%</strong><span>Gia tăng áp lực: xả loạt cầu lửa, phóng tia Wither, giật sét chuỗi và quật đuôi đẩy văng thợ săn.</span></li>
-          <li><strong>Dưới 30%</strong><span>Cuồng nộ toàn hệ: thả cầu trọng lực hút vào tâm, cuốn lốc xoáy, dịch chuyển, gọi xác sống cùng bão sét và mưa lửa.</span></li>
+          <li><strong>100% – 60%</strong><small class="phase-cd">4 giây / chiêu</small><span>Mây Độc (Poison II 4.5s + mòn 1 độ bền giáp), Tia Băng (5 DMG + Slowness IV), Lao Kích (6 DMG × 3 nhịp).</span></li>
+          <li><strong>60% – 30%</strong><small class="phase-cd">3 giây / chiêu</small><span>4 Cầu Lửa, Tia Wither (5 DMG + Wither II), Sét Chuỗi (7 → 6 → 5 → 4 DMG), Quật Đuôi (7 DMG + đẩy lùi).</span></li>
+          <li><strong>Dưới 30%</strong><small class="phase-cd">2 giây / chiêu</small><span>Cầu Trọng Lực (5 DMG), Lốc Xoáy (5 DMG), Dịch Chuyển, Gọi 2 Xác Sống, Sét Chuỗi (7 → 4 DMG) và 4 Cầu Lửa.</span></li>
         </ol>
       </div>
       <div class="dragon-grid" id="dragon-grid"></div>
       <div class="subheading" id="sinh-vat">
         <h3>Sinh vật bản địa</h3>
-        <p>Những chủng tộc quái đặc trưng tuần tra quanh nơi người chơi đặt chân đến theo từng quần xã.</p>
+        <p>Những chủng tộc quái đặc trưng tuần tra quanh nơi người chơi đặt chân đến theo từng quần xã (sát thương cận chiến giữ theo thực thể nền Vanilla kèm hiệu ứng riêng).</p>
       </div>
       <div class="panel table-frame">
         <table id="mob-table">
           <caption class="sr-only">Danh sách sinh vật bản địa theo quần xã</caption>
-          <thead><tr><th scope="col">Sinh vật</th><th scope="col">Quần xã</th><th scope="col">Máu</th><th scope="col">Tập tính chiến đấu</th></tr></thead>
+          <thead><tr><th scope="col">Sinh vật</th><th scope="col">Quần xã</th><th scope="col">Máu</th><th scope="col">Sát thương (DMG)</th><th scope="col">Kỹ năng &amp; Tập tính</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -225,7 +225,7 @@
           <ol class="guide-steps">
             <li>Rồng nở ra ghi nhận vĩnh viễn UUID của người đặt trứng; chỉ chủ nhân mới có thể chạm hoặc chuột phải để cưỡi lên lưng.</li>
             <li>Điều hướng mượt theo góc nhìn camera trên cả Java lẫn Bedrock: ngẩng đầu để vút lên cao, cúi xuống để lượn thấp.</li>
-            <li>Khi đang cưỡi với tay chính để trống, nhấp đánh hoặc tương tác để rồng khạc hơi thở nguyên tố đặc trưng. Cả chủ và rồng đều được bảo vệ khỏi sát thương rơi hay ngạt khối.</li>
+            <li>Khi đang cưỡi với tay chính để trống, nhấp đánh hoặc tương tác để rồng khạc hơi thở nguyên tố (<strong>5 DMG · tầm 10 khối · hồi chiêu 2 giây</strong>, kèm hiệu ứng độc/băng/lửa/héo mòn/đẩy/hút theo hệ). Cả chủ và rồng đều được bảo vệ khỏi sát thương rơi hay ngạt khối.</li>
             <li>Dùng <code>/dw pet store</code> để thu hồi rồng vào sổ lưu trữ, hoặc <code>/dw pet summon [số]</code> để gọi rồng ra bất cứ lúc nào.</li>
           </ol>
         </article>

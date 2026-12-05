@@ -134,19 +134,30 @@ select { border: 1px solid var(--line); background: #1d1628; color: var(--text);
 .guide-steps li { padding-left: .24rem; margin: .44rem 0; }
 .guide-steps li::marker { color: #c9a5f9; font-weight: 700; }
 
-.king { margin-bottom: 1rem; padding: 1.6rem; background: radial-gradient(ellipse at 100% 40%,#43244b,transparent 70%), linear-gradient(130deg,#24182d,#1a1322); display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.75rem; align-items: center; }
+.king { margin-bottom: 1rem; padding: 1.6rem; background: radial-gradient(ellipse at 100% 40%,#43244b,transparent 70%), linear-gradient(130deg,#24182d,#1a1322); display: grid; grid-template-columns: 1fr 1.35fr; gap: 1.75rem; align-items: center; }
 .king h3 { font-size: 2.25rem; margin: .3rem 0; }
+.king-stats { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .35rem; }
+.king-stats code { margin-right: .25rem; }
 .king-copy p:last-child { margin-top: .7rem; }
-.phases { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; padding: 0; list-style: none; }
-.phases li { color: var(--muted); padding: .6rem; border-top: 2px solid #9870b5; background: #170f21a8; font-size: .9rem; }
-.phases strong { color: #e0bafe; display: block; font: 700 1.58rem var(--title); margin-bottom: .4rem; }
+.phases { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; padding: 0; list-style: none; }
+.phases li { color: var(--muted); padding: .68rem; border-top: 2px solid #9870b5; background: #170f21a8; font-size: .87rem; line-height: 1.48; }
+.phases strong { color: #e0bafe; display: block; font: 700 1.38rem var(--title); margin-bottom: .18rem; }
+.phase-cd { display: inline-block; color: #f4d9ff; background: #2d1d42; border: 1px solid #593e7a; border-radius: .28rem; padding: .08rem .38rem; font-size: .74rem; margin-bottom: .42rem; }
 .dragon-card, .recipe-card { padding: 1rem; }
-.dragon-card { border-top-color: var(--element); }
+.dragon-card { border-top-color: var(--element); display: flex; flex-direction: column; }
 .dragon-card h3 { color: var(--element); }
 .dragon-card p, .recipe-card p { margin-top: .55rem; }
 .dragon-head { display: flex; justify-content: space-between; align-items: start; gap: .3rem; }
+.dragon-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .32rem; }
+.dragon-meta .key { margin-top: 0; margin-right: .15rem; }
+.stat-pill, .dmg, .cd { border: 1px solid #4d3b66; background: #171024; color: #dfd0f2; border-radius: .3rem; padding: .1rem .38rem; font: 700 .74rem var(--mono); white-space: nowrap; }
+.dmg { border-color: #7c485a; color: #ffc6d3; background: #261420; }
+.cd { border-color: #5b4875; color: #d8c2ff; }
+.dragon-skills { list-style: none; padding: .6rem 0 0; margin: .7rem 0 0; border-top: 1px solid var(--line); display: grid; gap: .42rem; font-size: .86rem; }
+.dragon-skills li { background: #140f1d; border: 1px solid #2b2139; border-radius: .38rem; padding: .42rem .55rem; color: var(--muted); }
+.dragon-skills strong { color: #efe4ff; }
 .hp { border: 1px solid #58456a; color: #f0d8ff; border-radius: .33rem; padding: .14rem .4rem; font: 700 .82rem var(--mono); white-space: nowrap; display: inline-block; }
-.dragon-biome { display: inline-block; margin-top: .7rem; color: #e1c9f3; font-size: .88rem; }
+.dragon-biome { display: inline-block; margin-top: auto; padding-top: .75rem; color: #e1c9f3; font-size: .88rem; }
 .dragon-biome:hover { text-decoration: underline; }
 
 .subheading { margin: 2rem 0 .7rem; }
@@ -259,7 +270,7 @@ dialog::backdrop { background: #08050dcc; backdrop-filter: blur(4px); }
   .biome-select select { width: min(15rem, 68vw); }
   .biome-grid, .recipe-grid, .guide-grid, .armor-grid, .god-grid { grid-template-columns: 1fr; }
   .footer-meta { text-align: left; }
-  .dragon-grid { gap: .6rem; }
+  .dragon-grid { grid-template-columns: 1fr; gap: .75rem; }
   .dragon-head { flex-direction: column; }
   .dragon-card { padding: .77rem; }
   .card-art { height: 11rem; }
@@ -270,8 +281,8 @@ dialog::backdrop { background: #08050dcc; backdrop-filter: blur(4px); }
   #mob-table, #loot-table { min-width: 34rem; }
   #hatch-table td, #hatch-table th { padding: .58rem; }
   .phases { grid-template-columns: 1fr; }
-  .phases li { display: grid; grid-template-columns: 4.5rem 1fr; gap: .4rem; align-items: center; }
-  .phases strong { margin: 0; }
+  .phases li { display: block; }
+  .phases strong { margin: 0 0 .2rem; }
   .header .brand { gap: .35rem; font-size: 1.08rem; }
   .search-trigger kbd { display: none; }
 }

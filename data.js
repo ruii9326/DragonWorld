@@ -4,10 +4,16 @@ const wiki = {
       id: "venom", label: "Độc", mark: "♧", color: "#79d5a4", biomeId: "VENOMOUS_CANOPY", biome: "Đại Ngàn Độc Chướng", base: "MANGROVE_SWAMP",
       terrain: "Tán rừng đước cổ thụ đan kín bầu trời, ánh đèn nấm rọi xuống đầm bùn âm u. Ai lội xuống vùng nước nông từ độ cao Y ≤ 64 sẽ lập tức thấm chướng khí và trúng độc (Poison).",
       sites: [["nest_canopy", "Tổ Rồng Tán Cây", false]],
-      dragon: ["VENOM", "Độc Long", 560, "Chúa tể tán rừng chuyên phun mây chướng khí bao phủ mặt đất, khiến kẻ địch trúng độc kéo dài và ăn mòn dần độ bền giáp trụ."],
+      dragon: {
+        id: "VENOM", name: "Độc Long", hp: 560, melee: 7, interval: "4 giây",
+        summary: "Chúa tể tán rừng chuyên phun mây chướng khí bao phủ mặt đất, khiến kẻ địch trúng độc kéo dài và ăn mòn giáp trụ.",
+        skills: [
+          ["Mây Độc (bán kính 5 khối)", "4 đợt liên tiếp · Poison II (4.5s) + mòn 1 độ bền cả 4 món giáp"]
+        ]
+      },
       mobs: [
-        ["TOXIC_SPIDER", "Nhện Độc", 28, "Ẩn mình dưới vòm lá rậm, mỗi cú cắn đều tiêm thẳng nọc độc (Poison) vào con mồi."],
-        ["TOXIC_LIZARD", "Thằn Lằn Độc", 28, "Loài bò sát rình rập quanh bờ bùn lầy, nhanh nhẹn và mang dịch độc gây suy kiệt (Poison)."]
+        ["TOXIC_SPIDER", "Nhện Độc", 28, "DMG gốc (CaveSpider)", "Ẩn mình dưới vòm lá rậm, mỗi cú cắn truyền nọc Poison I trong 3.5 giây."],
+        ["TOXIC_LIZARD", "Thằn Lằn Độc", 28, "DMG gốc (Silverfish)", "Loài bò sát rình rập quanh bờ bùn lầy, gây Poison I trong 3.5 giây khi chạm trán."]
       ],
       hatch: "Đặt cạnh bùn lầy hoặc khối rêu ẩm (Mud / Moss Block) để hơi ẩm nuôi dưỡng mầm sống.",
       egg: "venom_dragon_egg", scale: "venom_scale"
@@ -16,10 +22,16 @@ const wiki = {
       id: "frost", label: "Băng", mark: "❄", color: "#90c8ff", biomeId: "CRYSTAL_SPIRE", biome: "Rừng Pha Lê", base: "ICE_SPIKES",
       terrain: "Những trụ băng xanh vĩnh cửu vươn thẳng lên trời cao, xen lẫn đỉnh thạch anh tím lấp lánh dưới làn sương giá lạnh buốt.",
       sites: [["shrine_crystal", "Đền Thờ Băng Giá", true]],
-      dragon: ["FROST", "Băng Long", 630, "Từ giữa rừng trụ băng, Băng Long phóng ra luồng tia hàn khí xuyên thấu không gian, đóng băng và làm tê liệt bước chân đối thủ (Slowness IV)."],
+      dragon: {
+        id: "FROST", name: "Băng Long", hp: 630, melee: 7, interval: "4 giây",
+        summary: "Từ giữa rừng trụ băng, Băng Long phóng tia hàn khí xuyên thẳng mục tiêu, làm tê liệt bước chân đối thủ.",
+        skills: [
+          ["Tia Hàn Băng (tầm 36 khối)", "5 DMG · Slowness IV trong 4.5 giây"]
+        ]
+      },
       mobs: [
-        ["ICE_SPIRIT", "Tinh Linh Băng", 28, "Linh thể sinh ra từ sương tuyết, tung đòn lạnh giá khiến nạn nhân chậm chạp nặng nề (Slowness II)."],
-        ["STORM_SPIRIT", "Tinh Linh Sét", 28, "Tia điện lang thang giữa các cột pha lê, mỗi đòn đánh đều giáng xuống hiệu ứng sét chói lòa."]
+        ["ICE_SPIRIT", "Tinh Linh Băng", 28, "DMG gốc (Stray)", "Linh thể sinh ra từ sương tuyết, đòn đánh/bắn trúng gây Slowness II trong 3 giây."],
+        ["STORM_SPIRIT", "Tinh Linh Sét", 28, "DMG gốc (Breeze)", "Tia điện lang thang giữa cột pha lê, giáng hiệu ứng sét chói lòa mỗi khi trúng đòn."]
       ],
       hatch: "Đặt cạnh băng xanh hoặc băng nén (Blue Ice / Packed Ice) để giữ trọn hàn khí quanh vỏ trứng.",
       egg: "frost_dragon_egg", scale: "frost_scale"
@@ -28,9 +40,17 @@ const wiki = {
       id: "fire", label: "Lửa", mark: "✷", color: "#ff9d73", biomeId: "ASH_PEAKS", biome: "Đỉnh Tro Tàn", base: "BASALT_DELTAS",
       terrain: "Dãy núi đá bazan đen kịt vây quanh những dòng sông dung nham nóng chảy, nơi tàn tro rực hồng bay mãi không dứt trong gió.",
       sites: [["nest_volcanic", "Tổ Rồng Núi Lửa", false], ["ancient_forge", "Lò Rèn Cổ Đại", true]],
-      dragon: ["FIRE", "Hỏa Long", 840, "Khạc liên hoàn bốn quả cầu lửa rực cháy, quật đuôi tạo sóng xung kích hất tung kẻ thù và hiệu triệu 2–3 Tiểu Long Nhân hộ giá khi máu xuống dưới 30%."],
+      dragon: {
+        id: "FIRE", name: "Hỏa Long", hp: 840, melee: 7, interval: "4 giây",
+        summary: "Khạc liên hoàn cầu lửa, quật đuôi tạo sóng xung kích và gọi quân hộ giá khi máu xuống thấp.",
+        skills: [
+          ["Loạt Cầu Lửa", "4 cầu lửa liên tiếp (cách 0.25s, không phá block)"],
+          ["Quật Đuôi (bán kính 11 khối)", "7 DMG · đẩy lùi mạnh và hất tung"],
+          ["Hiệu Triệu (< 30% HP)", "Gọi 2–3 Tiểu Long Nhân (42 HP)"]
+        ]
+      },
       mobs: [
-        ["DRAGONKIN", "Tiểu Long Nhân", 42, "Chiến binh cận vệ khoác trọn bộ Giáp Vảy Rồng Lửa, tuần tra quanh lò rèn cổ và sẵn sàng xả thân bảo vệ Hỏa Long."]
+        ["DRAGONKIN", "Tiểu Long Nhân", 42, "DMG gốc (PiglinBrute)", "Cận vệ khoác trọn bộ Giáp Vảy Rồng Lửa, miễn nhiễm biến đổi và tuần tra quanh Lò Rèn."]
       ],
       hatch: "Đặt sát nguồn nhiệt dung nham hoặc khối magma (Lava / Magma Block) để đánh thức ngọn lửa bên trong.",
       egg: "fire_dragon_egg", scale: "fire_scale"
@@ -39,9 +59,16 @@ const wiki = {
       id: "bone", label: "Xương", mark: "✛", color: "#ead3a1", biomeId: "DRAGONBONE_GRAVEYARD", biome: "Thung Lũng Xương Rồng", base: "SOUL_SAND_VALLEY",
       terrain: "Bình nguyên cát linh hồn mênh mang và tĩnh mịch, nơi những bộ hài cốt rồng cổ đại khổng lồ hóa thạch nhô lên giữa gió cát.",
       sites: [["catacomb_bone", "Hầm Mộ Long Tộc", false]],
-      dragon: ["BONE", "Cốt Long", 735, "Phả hơi thở héo mòn (Wither) rút cạn sinh lực kẻ xâm nhập và gọi dậy đội quân Xác Sống Cổ Đại từ lòng đất."],
+      dragon: {
+        id: "BONE", name: "Cốt Long", hp: 735, melee: 7, interval: "4 giây",
+        summary: "Phả hơi thở héo mòn rút cạn sinh lực kẻ xâm nhập và gọi dậy đội quân xương từ lòng đất.",
+        skills: [
+          ["Tia Héo Mòn (tầm 36 khối)", "5 DMG · Wither II trong 4.5 giây"],
+          ["Gọi Xác Sống", "Triệu hồi 2 Xác Sống Cổ Đại (tối đa 8 con/vùng)"]
+        ]
+      },
       mobs: [
-        ["ANCIENT_UNDEAD", "Xác Sống Cổ Đại", 28, "Tàn dư của những chiến binh sa ngã nơi thung lũng, thường trỗi dậy theo tiếng gầm của Cốt Long."]
+        ["ANCIENT_UNDEAD", "Xác Sống Cổ Đại", 28, "DMG gốc (WitherSkeleton)", "Chiến binh sa ngã không cháy dưới nắng, thường trỗi dậy theo tiếng gầm của Cốt Long."]
       ],
       hatch: "Đặt cạnh khối xương hóa thạch hoặc cát linh hồn (Bone Block / Soul Sand) để dẫn truyền khí tức cổ xưa.",
       egg: "bone_dragon_egg", scale: "bone_scale"
@@ -50,9 +77,17 @@ const wiki = {
       id: "storm", label: "Gió / Sét", mark: "ϟ", color: "#8edee0", biomeId: "SKYWARD_ARCHIPELAGO", biome: "Quần Đảo Tầng Mây", base: "JAGGED_PEAKS",
       terrain: "Từ độ cao Y ≥ 156, những hòn đảo đá trắng và thạch anh treo mình giữa tầng mây, nối nhau qua thác nước đổ xuống vực sâu và luồng khí nâng người bay vọt.",
       sites: [["temple_wind", "Đền Thờ Gió", true]],
-      dragon: ["STORM", "Lôi Long", 665, "Lao vun vút qua các đảo bay, phóng sét chuỗi giật lan tối đa 4 mục tiêu và cuốn lốc xoáy hất văng kẻ địch lên không trung. Rơi vảy và trứng hệ Gió."],
+      dragon: {
+        id: "STORM", name: "Lôi Long", hp: 665, melee: 7, interval: "4 giây",
+        summary: "Lao vun vút qua các đảo bay, phóng sét chuỗi giật lan và cuốn lốc xoáy hất tung kẻ địch. Rơi đồ hệ Gió.",
+        skills: [
+          ["Sét Chuỗi (4 mục tiêu · tầm 9 khối)", "7 → 6 → 5 → 4 DMG theo bước nhảy"],
+          ["Lao Kích (bán kính 3.5 khối)", "6 DMG mỗi nhịp va chạm (3 nhịp)"],
+          ["Lốc Xoáy (6 nhịp · bán kính 7 khối)", "Hút và hất tung lên trời · 5 DMG cuối đợt"]
+        ]
+      },
       mobs: [
-        ["SKY_HUNTER", "Chim Săn Mồi", 28, "Kẻ săn mồi có cánh lượn quanh rìa các đảo đá tầng mây, chớp thời cơ bổ nhào từ trên cao."]
+        ["SKY_HUNTER", "Chim Săn Mồi", 28, "DMG gốc (Phantom)", "Không cháy ban ngày, lượn quanh các đảo đá tầng mây và lao bổ nhào từ trên cao."]
       ],
       hatch: "Đặt cạnh cột thu lôi, thạch anh tím, thạch anh hoặc ở độ cao Y > 150 nơi gió tầng mây hội tụ.",
       egg: "wind_dragon_egg", scale: "wind_scale"
@@ -61,9 +96,16 @@ const wiki = {
       id: "void", label: "Hư Không", mark: "☾", color: "#ce9eff", biomeId: "ABYSSAL_MIRE", biome: "Rừng Nấm Hư Không", base: "DEEP_DARK",
       terrain: "Mặt đất phủ kín đá Sculk và hắc diện thạch u tịch, điểm xuyết những tán nấm khổng lồ tỏa ánh sáng xanh tím giữa màn sương đặc quánh.",
       sites: [["ruin_void", "Phế Tích Cổng Cổ Đại", false]],
-      dragon: ["VOID", "Ám Long", 805, "Thoắt ẩn thoắt hiện bằng những bước dịch chuyển tầm ngắn, rồi thả cầu trọng lực kéo giật toàn bộ thợ săn về tâm xoáy."],
+      dragon: {
+        id: "VOID", name: "Ám Long", hp: 805, melee: 7, interval: "4 giây",
+        summary: "Thoắt ẩn thoắt hiện bằng dịch chuyển tầm ngắn, rồi thả cầu trọng lực kéo giật thợ săn về tâm xoáy.",
+        skills: [
+          ["Dịch Chuyển Hư Không", "Biến tới điểm cách mục tiêu 7 khối (+4 độ cao)"],
+          ["Cầu Trọng Lực (6 nhịp · bán kính 7 khối)", "Kéo về tâm xoáy · 5 DMG ở nhịp cuối"]
+        ]
+      },
       mobs: [
-        ["VOID_GUARD", "Vệ Binh Hư Không", 28, "Sinh vật canh gác các phế tích cổng cổ giữa rừng nấm tối, lặng lẽ nhưng đầy nguy hiểm."]
+        ["VOID_GUARD", "Vệ Binh Hư Không", 28, "DMG gốc (Enderman)", "Sinh vật canh gác phế tích cổng cổ giữa rừng nấm tối, lặng lẽ nhưng đầy nguy hiểm."]
       ],
       hatch: "Đặt cạnh đá Sculk hoặc hắc diện thạch khóc (Crying Obsidian) để hấp thụ dư chấn hư không.",
       egg: "void_dragon_egg", scale: "void_scale"

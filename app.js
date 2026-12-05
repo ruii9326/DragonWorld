@@ -49,18 +49,23 @@
   }).join("");
 
   $("dragon-grid").innerHTML = wiki.elements.map(e => {
-    const [id, name, hp, skill] = e.dragon;
-    entry(id, name, "Rồng nguyên tố", id + " " + hp + " " + e.biome + " " + skill, e.id);
-    return `<article id="${id}" class="panel dragon-card" data-element="${e.id}" style="--element:${e.color}">
-      <div class="dragon-head"><h3>${name}</h3><strong class="hp">${hp} HP</strong></div><code class="key">${id}</code>
-      <p>${esc(skill)}</p><a class="dragon-biome" href="#${e.biomeId}">${e.mark} ${e.biome}</a>
+    const d = e.dragon;
+    const skillText = d.skills.map(([name, info]) => name + " " + info).join(" ");
+    entry(d.id, d.name, "Rồng nguyên tố", d.id + " " + d.hp + " " + d.melee + " dmg " + e.biome + " " + d.summary + " " + skillText, e.id);
+    const skillsHtml = d.skills.map(([name, info]) => `<li><strong>${esc(name)}:</strong> <span>${esc(info)}</span></li>`).join("");
+    return `<article id="${d.id}" class="panel dragon-card" data-element="${e.id}" style="--element:${e.color}">
+      <div class="dragon-head"><h3>${d.name}</h3><strong class="hp">${d.hp} HP</strong></div>
+      <div class="dragon-meta"><code class="key">${d.id}</code><span class="stat-pill">${d.melee} DMG cận chiến</span><span class="stat-pill">Chiêu mỗi ${esc(d.interval)}</span></div>
+      <p>${esc(d.summary)}</p>
+      <ul class="dragon-skills">${skillsHtml}</ul>
+      <a class="dragon-biome" href="#${e.biomeId}">${e.mark} ${e.biome}</a>
     </article>`;
   }).join("");
 
-  $("mob-table").tBodies[0].innerHTML = wiki.elements.flatMap(e => e.mobs.map(([id, name, hp, detail]) => {
-    entry(id, name, "Sinh vật bản địa", id + " " + e.biome + " " + hp + " " + detail, e.id);
+  $("mob-table").tBodies[0].innerHTML = wiki.elements.flatMap(e => e.mobs.map(([id, name, hp, dmg, detail]) => {
+    entry(id, name, "Sinh vật bản địa", id + " " + e.biome + " " + hp + " " + dmg + " " + detail, e.id);
     return `<tr id="${id}" data-element="${e.id}"><th scope="row">${name}<code class="key">${id}</code></th>
-      <td><a href="#${e.biomeId}">${e.biome}</a></td><td>${hp} HP</td><td>${detail}</td></tr>`;
+      <td><a href="#${e.biomeId}">${e.biome}</a></td><td>${hp} HP</td><td><code>${esc(dmg)}</code></td><td>${esc(detail)}</td></tr>`;
   })).join("");
 
   const elementsById = Object.fromEntries(wiki.elements.map(e => [e.id, e]));
@@ -101,7 +106,7 @@
   }).join("");
 
   $("hatch-table").tBodies[0].innerHTML = wiki.elements.map(e => {
-    entry(e.egg, "Trứng Rồng " + e.label, "Ấp trứng", e.egg + " " + e.hatch + " " + e.dragon[1], e.id);
+    entry(e.egg, "Trứng Rồng " + e.label, "Ấp trứng", e.egg + " " + e.hatch + " " + e.dragon.name, e.id);
     return `<tr id="${e.egg}" data-element="${e.id}"><th scope="row">${e.label}<code class="key">${e.egg}</code></th><td>${e.hatch}</td></tr>`;
   }).join("");
 
