@@ -19,7 +19,7 @@
     ["moi-lua", "Mồi Lửa Tim Rồng", "Công thức bàn chế tạo", "dragon_heart_igniter blaze powder bột quỷ lửa mắt ender bật lửa"],
     ["khung-cong", "Khung Hắc Diện Thạch Khóc", "Chương II · Khởi hành", "Crying Obsidian portal cấu trúc 2 x 3"],
     ["diem-sinh", "Dấu mốc quanh điểm đáp ban đầu", "Chương III · Quần xã", "spawn chunk 2 0 -2 0 shrine lò rèn chests làm mới 3600 7200"],
-    ["dragon_king", "Long Vương", "Boss Đền Thờ", "DRAGON_KING 540 HP 60 30 phase máu triệu hồi boss hồi sinh 7200"],
+    ["dragon_king", "Long Vương", "Boss Đền Thờ", "DRAGON_KING 1350 HP 60 30 phase máu triệu hồi boss hồi sinh 7200"],
     ["lo-ren", "Lò Rèn Cổ Đại", "Chương V · Chế tạo", "ancient_forge giao diện 27 slot 34 công thức"],
     ["giap-nguyen-to", "Giáp Vảy Rồng (6 hệ · 24 món)", "Trang bị", "Kháng sát thương 10 phần trăm mỗi mảnh mũ áo quần giày 24 món"],
     ["vu-khi-cong-cu", "Vũ khí, Pháp khí & Chìa khóa", "Chế tạo", "Cung đại kiếm giày lướt gió kiếm dịch chuyển đá hồi thành chìa khóa"],

@@ -4,7 +4,7 @@ const wiki = {
       id: "venom", label: "Độc", mark: "♧", color: "#79d5a4", biomeId: "VENOMOUS_CANOPY", biome: "Đại Ngàn Độc Chướng", base: "MANGROVE_SWAMP",
       terrain: "Tán rừng đước cổ thụ đan kín bầu trời, ánh đèn nấm rọi xuống đầm bùn âm u. Ai lội xuống vùng nước nông từ độ cao Y ≤ 64 sẽ lập tức thấm chướng khí và trúng độc (Poison).",
       sites: [["nest_canopy", "Tổ Rồng Tán Cây", false]],
-      dragon: ["VENOM", "Độc Long", 160, "Chúa tể tán rừng chuyên phun mây chướng khí bao phủ mặt đất, khiến kẻ địch trúng độc kéo dài và ăn mòn dần độ bền giáp trụ."],
+      dragon: ["VENOM", "Độc Long", 560, "Chúa tể tán rừng chuyên phun mây chướng khí bao phủ mặt đất, khiến kẻ địch trúng độc kéo dài và ăn mòn dần độ bền giáp trụ."],
       mobs: [
         ["TOXIC_SPIDER", "Nhện Độc", 28, "Ẩn mình dưới vòm lá rậm, mỗi cú cắn đều tiêm thẳng nọc độc (Poison) vào con mồi."],
         ["TOXIC_LIZARD", "Thằn Lằn Độc", 28, "Loài bò sát rình rập quanh bờ bùn lầy, nhanh nhẹn và mang dịch độc gây suy kiệt (Poison)."]
@@ -16,7 +16,7 @@ const wiki = {
       id: "frost", label: "Băng", mark: "❄", color: "#90c8ff", biomeId: "CRYSTAL_SPIRE", biome: "Rừng Pha Lê", base: "ICE_SPIKES",
       terrain: "Những trụ băng xanh vĩnh cửu vươn thẳng lên trời cao, xen lẫn đỉnh thạch anh tím lấp lánh dưới làn sương giá lạnh buốt.",
       sites: [["shrine_crystal", "Đền Thờ Băng Giá", true]],
-      dragon: ["FROST", "Băng Long", 180, "Từ giữa rừng trụ băng, Băng Long phóng ra luồng tia hàn khí xuyên thấu không gian, đóng băng và làm tê liệt bước chân đối thủ (Slowness IV)."],
+      dragon: ["FROST", "Băng Long", 630, "Từ giữa rừng trụ băng, Băng Long phóng ra luồng tia hàn khí xuyên thấu không gian, đóng băng và làm tê liệt bước chân đối thủ (Slowness IV)."],
       mobs: [
         ["ICE_SPIRIT", "Tinh Linh Băng", 28, "Linh thể sinh ra từ sương tuyết, tung đòn lạnh giá khiến nạn nhân chậm chạp nặng nề (Slowness II)."],
         ["STORM_SPIRIT", "Tinh Linh Sét", 28, "Tia điện lang thang giữa các cột pha lê, mỗi đòn đánh đều giáng xuống hiệu ứng sét chói lòa."]
@@ -28,7 +28,7 @@ const wiki = {
       id: "fire", label: "Lửa", mark: "✷", color: "#ff9d73", biomeId: "ASH_PEAKS", biome: "Đỉnh Tro Tàn", base: "BASALT_DELTAS",
       terrain: "Dãy núi đá bazan đen kịt vây quanh những dòng sông dung nham nóng chảy, nơi tàn tro rực hồng bay mãi không dứt trong gió.",
       sites: [["nest_volcanic", "Tổ Rồng Núi Lửa", false], ["ancient_forge", "Lò Rèn Cổ Đại", true]],
-      dragon: ["FIRE", "Hỏa Long", 240, "Khạc liên hoàn bốn quả cầu lửa rực cháy, quật đuôi tạo sóng xung kích hất tung kẻ thù và hiệu triệu 2–3 Tiểu Long Nhân hộ giá khi máu xuống dưới 30%."],
+      dragon: ["FIRE", "Hỏa Long", 840, "Khạc liên hoàn bốn quả cầu lửa rực cháy, quật đuôi tạo sóng xung kích hất tung kẻ thù và hiệu triệu 2–3 Tiểu Long Nhân hộ giá khi máu xuống dưới 30%."],
       mobs: [
         ["DRAGONKIN", "Tiểu Long Nhân", 42, "Chiến binh cận vệ khoác trọn bộ Giáp Vảy Rồng Lửa, tuần tra quanh lò rèn cổ và sẵn sàng xả thân bảo vệ Hỏa Long."]
       ],
@@ -39,7 +39,7 @@ const wiki = {
       id: "bone", label: "Xương", mark: "✛", color: "#ead3a1", biomeId: "DRAGONBONE_GRAVEYARD", biome: "Thung Lũng Xương Rồng", base: "SOUL_SAND_VALLEY",
       terrain: "Bình nguyên cát linh hồn mênh mang và tĩnh mịch, nơi những bộ hài cốt rồng cổ đại khổng lồ hóa thạch nhô lên giữa gió cát.",
       sites: [["catacomb_bone", "Hầm Mộ Long Tộc", false]],
-      dragon: ["BONE", "Cốt Long", 210, "Phả hơi thở héo mòn (Wither) rút cạn sinh lực kẻ xâm nhập và gọi dậy đội quân Xác Sống Cổ Đại từ lòng đất."],
+      dragon: ["BONE", "Cốt Long", 735, "Phả hơi thở héo mòn (Wither) rút cạn sinh lực kẻ xâm nhập và gọi dậy đội quân Xác Sống Cổ Đại từ lòng đất."],
       mobs: [
         ["ANCIENT_UNDEAD", "Xác Sống Cổ Đại", 28, "Tàn dư của những chiến binh sa ngã nơi thung lũng, thường trỗi dậy theo tiếng gầm của Cốt Long."]
       ],
@@ -50,7 +50,7 @@ const wiki = {
       id: "storm", label: "Gió / Sét", mark: "ϟ", color: "#8edee0", biomeId: "SKYWARD_ARCHIPELAGO", biome: "Quần Đảo Tầng Mây", base: "JAGGED_PEAKS",
       terrain: "Từ độ cao Y ≥ 156, những hòn đảo đá trắng và thạch anh treo mình giữa tầng mây, nối nhau qua thác nước đổ xuống vực sâu và luồng khí nâng người bay vọt.",
       sites: [["temple_wind", "Đền Thờ Gió", true]],
-      dragon: ["STORM", "Lôi Long", 190, "Lao vun vút qua các đảo bay, phóng sét chuỗi giật lan tối đa 4 mục tiêu và cuốn lốc xoáy hất văng kẻ địch lên không trung. Rơi vảy và trứng hệ Gió."],
+      dragon: ["STORM", "Lôi Long", 665, "Lao vun vút qua các đảo bay, phóng sét chuỗi giật lan tối đa 4 mục tiêu và cuốn lốc xoáy hất văng kẻ địch lên không trung. Rơi vảy và trứng hệ Gió."],
       mobs: [
         ["SKY_HUNTER", "Chim Săn Mồi", 28, "Kẻ săn mồi có cánh lượn quanh rìa các đảo đá tầng mây, chớp thời cơ bổ nhào từ trên cao."]
       ],
@@ -61,7 +61,7 @@ const wiki = {
       id: "void", label: "Hư Không", mark: "☾", color: "#ce9eff", biomeId: "ABYSSAL_MIRE", biome: "Rừng Nấm Hư Không", base: "DEEP_DARK",
       terrain: "Mặt đất phủ kín đá Sculk và hắc diện thạch u tịch, điểm xuyết những tán nấm khổng lồ tỏa ánh sáng xanh tím giữa màn sương đặc quánh.",
       sites: [["ruin_void", "Phế Tích Cổng Cổ Đại", false]],
-      dragon: ["VOID", "Ám Long", 230, "Thoắt ẩn thoắt hiện bằng những bước dịch chuyển tầm ngắn, rồi thả cầu trọng lực kéo giật toàn bộ thợ săn về tâm xoáy."],
+      dragon: ["VOID", "Ám Long", 805, "Thoắt ẩn thoắt hiện bằng những bước dịch chuyển tầm ngắn, rồi thả cầu trọng lực kéo giật toàn bộ thợ săn về tâm xoáy."],
       mobs: [
         ["VOID_GUARD", "Vệ Binh Hư Không", 28, "Sinh vật canh gác các phế tích cổng cổ giữa rừng nấm tối, lặng lẽ nhưng đầy nguy hiểm."]
       ],
